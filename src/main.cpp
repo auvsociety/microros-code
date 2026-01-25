@@ -17,6 +17,7 @@ MS5837 depth_sensor;
 long int previous_update_rate = 0, previous_publish_rate = 0;
 
 void setup() {
+
   Serial.begin(115200);
   while (!Serial) {
     delay(1);
@@ -24,6 +25,7 @@ void setup() {
   Wire.begin(21, 22);
   
   initializeCommunication();
+
   initializeIMU();
   initializeDepthSensor();
   initializeSensorMath();
@@ -36,7 +38,6 @@ void setup() {
 
 void loop() {
   if ((micros() - previous_update_rate) >= UPDATE_RATE)
-    ;
   {
     previous_update_rate = micros();
     updateIMUReadings(ax, ay, az, gx, gy, gz, mx, my, mz);
