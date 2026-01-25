@@ -1,3 +1,16 @@
 {
-    "cmake.sourceDirectory": "C:/Users/pavan/Downloads/sauvc25/working_code_final1 - Copy/lib/Fusion"
+    "cmake.sourceDirectory": "/home/omkar/auv/new/microros-code/lib/Fusion",
+    "ROS2.distro": "humble",
+    "python.autoComplete.extraPaths": [
+        "/home/omkar/ros2_ws/build/my_robot_controller",
+        "/home/omkar/ros2_ws/install/my_robot_controller/lib/python3.10/site-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/omkar/ros2_ws/build/my_robot_controller",
+        "/home/omkar/ros2_ws/install/my_robot_controller/lib/python3.10/site-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ]
 }

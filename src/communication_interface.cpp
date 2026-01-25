@@ -24,8 +24,19 @@ rcl_subscription_t pwm_sub;
 rcl_subscription_t calibration_sub;
 rcl_subscription_t led_sub;
 
+static int connFailedCount = 0;
+
 void initializeCommunication() {
+
+  
   set_microros_serial_transports(Serial);
+
+  while (RMW_RET_OK != rmw_uros_ping_agent(100,1))  //ROS2 agent and micro ros handshake
+  {
+    delay(10);
+  }
+  
+
   rcl_allocator_t allocator = rcl_get_default_allocator();
   rclc_support_t support;
   rcl_node_t node;
@@ -127,8 +138,8 @@ void throttleCb(const void * msgin) {
     (const std_msgs__msg__Int32MultiArray *)msgin;
   
   int32_t pwm_values[NUMBER_OF_THRUSTERS];
-    for (size_t i = 0; i < pwm_msg->data.size && i < NUMBER_OF_THRUSTERS; i++) {
-        int32_t val = pwm_msg->data.data[i];
+    for (size_t i = 0; i < NUMBER_OF_THRUSTERS; i++) {
+        pwm_values[i] = pwm_msg->data.data[i];
   }
   setThrusterThrottle(pwm_values);
 }
@@ -137,7 +148,7 @@ void calibrationCb(const void * msgin) {
   const std_msgs__msg__Bool * calib =
     (const std_msgs__msg__Bool *)msgin;
   
-  bool calibration_mode = calibration_msg.data;
+  bool calibration_mode = calib->data;
   callUpdateOffset(calibration_mode);
 }
 
@@ -145,7 +156,7 @@ void ledCb(const void * msgin) {
   const std_msgs__msg__Int16 * led =
     (const std_msgs__msg__Int16 *)msgin;
 
-  int16_t led_indicator = led_msg.data;
+  int16_t led_indicator = led->data;
   setLED(led_indicator);
 
 }
@@ -157,5 +168,31 @@ void ledCb(const void * msgin) {
 // }
 
 void checkForCommands() {
-    rclc_executor_spin_some(&executor, RCL_MS_TO_NS(100));
+  // if (RMW_RET_OK == rmw_uros_ping_agent(100,1))
+  // {
+    // rclc_executor_spin_some(&executor, RCL_MS_TO_NS(100));
+    // if (connFailedCount>50)
+    // {
+    //   initializeCommunication();
+    // }
+    // connFailedCount = 0;
+  // }
+  // else
+  // {
+  //   connFailedCount++;
+  //   if (connFailedCount>50)
+  //   {
+  //     int32_t pwm_values[NUMBER_OF_THRUSTERS];
+  //     for (size_t i = 0; i < NUMBER_OF_THRUSTERS; i++) {
+  //       pwm_values[i] = 1500;
+  //     }
+  //     setThrusterThrottle(pwm_values);
+  //     Serial.println("Connection to micro-ROS agent lost!");
+  //     connFailedCount = 51; //to avoid overflow
+  //   }
+    
+  // }
+  // delay(10); 
+  rclc_executor_spin_some(&executor, RCL_MS_TO_NS(100));
+    
 }
